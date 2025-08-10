@@ -1,0 +1,355 @@
+<p>&lt;!******* html&gt;</p>
+<p>&lt;html lang=&quot;en&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>&nbsp; &lt;**** charset=&quot;utf-8&quot; /&gt;</p>
+<p>&nbsp; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;</p>
+<p>&nbsp; &lt;title&gt;Happy Birthday &mdash; Love&lt;/title&gt;</p>
+<p>&nbsp; &lt;style&gt;</p>
+<p>&nbsp; &nbsp; :root{</p>
+<p>&nbsp; &nbsp; &nbsp; --bg:#ffeef6; /* light pink */</p>
+<p>&nbsp; &nbsp; &nbsp; --accent:#ff6fa3;</p>
+<p>&nbsp; &nbsp; &nbsp; --soft:#ffd7ea;</p>
+<p>&nbsp; &nbsp; &nbsp; --text:#4b2240;</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; html,body{height:100%;}</p>
+<p>&nbsp; &nbsp; body{</p>
+<p>&nbsp; &nbsp; &nbsp; margin:0;</p>
+<p>&nbsp; &nbsp; &nbsp; font-family:system-ui,-apple-system,Segoe UI,Roboto,&quot;Helvetica Neue&quot;,Arial;</p>
+<p>&nbsp; &nbsp; &nbsp; background:linear-gradient(180deg,var(--bg),#fff);</p>
+<p>&nbsp; &nbsp; &nbsp; color:var(--text);</p>
+<p>&nbsp; &nbsp; &nbsp; display:flex;</p>
+<p>&nbsp; &nbsp; &nbsp; align-items:center;</p>
+<p>&nbsp; &nbsp; &nbsp; justify-content:center;</p>
+<p>&nbsp; &nbsp; &nbsp; padding:24px;</p>
+<p>&nbsp; &nbsp; &nbsp; overflow:hidden;</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; .card{</p>
+<p>&nbsp; &nbsp; &nbsp; width:100%;</p>
+<p>&nbsp; &nbsp; &nbsp; max-width:920px;</p>
+<p>&nbsp; &nbsp; &nbsp; min-height:520px;</p>
+<p>&nbsp; &nbsp; &nbsp; background:rgba(255,255,255,0.6);</p>
+<p>&nbsp; &nbsp; &nbsp; border-radius:18px;</p>
+<p>&nbsp; &nbsp; &nbsp; box-shadow:0 8px 30px rgba(75,34,64,0.12);</p>
+<p>&nbsp; &nbsp; &nbsp; padding:32px;</p>
+<p>&nbsp; &nbsp; &nbsp; display:flex;</p>
+<p>&nbsp; &nbsp; &nbsp; flex-direction:column;</p>
+<p>&nbsp; &nbsp; &nbsp; align-items:center;</p>
+<p>&nbsp; &nbsp; &nbsp; justify-content:center;</p>
+<p>&nbsp; &nbsp; &nbsp; position:relative;</p>
+<p>&nbsp; &nbsp; &nbsp; overflow:hidden;</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; h1.big{</p>
+<p>&nbsp; &nbsp; &nbsp; margin:12** 0 24** 0;</p>
+<p>&nbsp; &nbsp; &nbsp; font-size:40px;</p>
+<p>&nbsp; &nbsp; &nbsp; letter-spacing:2px;</p>
+<p>&nbsp; &nbsp; &nbsp; text-align:center;</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; .sub{</p>
+<p>&nbsp; &nbsp; &nbsp; margin-bottom:18px;</p>
+<p>&nbsp; &nbsp; &nbsp; font-size:20px;</p>
+<p>&nbsp; &nbsp; &nbsp; text-align:center;</p>
+<p>&nbsp; &nbsp; &nbsp; color:#5a2f47;</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; .btn{</p>
+<p>&nbsp; &nbsp; &nbsp; appearance:none;</p>
+<p>&nbsp; &nbsp; &nbsp; border:0;</p>
+<p>&nbsp; &nbsp; &nbsp; background:linear-gradient(90deg,var(--accent),#ff9ccf);</p>
+<p>&nbsp; &nbsp; &nbsp; color:white;</p>
+<p>&nbsp; &nbsp; &nbsp; padding:14** 26px;</p>
+<p>&nbsp; &nbsp; &nbsp; border-radius:14px;</p>
+<p>&nbsp; &nbsp; &nbsp; font-weight:600;</p>
+<p>&nbsp; &nbsp; &nbsp; cursor:pointer;</p>
+<p>&nbsp; &nbsp; &nbsp; box-shadow:0 6** 18** rgba(255,111,163,0.18);</p>
+<p>&nbsp; &nbsp; &nbsp; transform:translateY(0);</p>
+<p>&nbsp; &nbsp; &nbsp; transition:transform .12s ease, box-shadow .12s;</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; .btn:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(0,0,0,0.08);}&nbsp;</p>
+<p><br></p>
+<p>&nbsp; &nbsp; /* ***** ****** */</p>
+<p>&nbsp; &nbsp; .heart{</p>
+<p>&nbsp; &nbsp; &nbsp; position:absolute;</p>
+<p>&nbsp; &nbsp; &nbsp; width:36px;height:36px;</p>
+<p>&nbsp; &nbsp; &nbsp; pointer-events:none;</p>
+<p>&nbsp; &nbsp; &nbsp; transform:translate(-50%,0) scale(1);</p>
+<p>&nbsp; &nbsp; &nbsp; will-change:transform,opacity;</p>
+<p>&nbsp; &nbsp; &nbsp; animation:floatUp 3s ease-in forwards;</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; .heart svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(255,111,163,0.18));}</p>
+<p>&nbsp; &nbsp; @keyframes floatUp{</p>
+<p>&nbsp; &nbsp; &nbsp; 0%{opacity:0; transform:translate(-50%,6px) scale(.7)}</p>
+<p>&nbsp; &nbsp; &nbsp; 10%{opacity:1}</p>
+<p>&nbsp; &nbsp; &nbsp; 100%{opacity:0; transform:translate(-50%,-220px) scale(1.2) rotate(-12deg)}</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; /* ******** canvas full */</p>
+<p>&nbsp; &nbsp; canvas#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}</p>
+<p><br></p>
+<p>&nbsp; &nbsp; /* message area */</p>
+<p>&nbsp; &nbsp; .messages{</p>
+<p>&nbsp; &nbsp; &nbsp; margin-top:18px;</p>
+<p>&nbsp; &nbsp; &nbsp; display:flex;</p>
+<p>&nbsp; &nbsp; &nbsp; gap:12px;</p>
+<p>&nbsp; &nbsp; &nbsp; align-items:center;</p>
+<p>&nbsp; &nbsp; &nbsp; flex-direction:column;</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; .msgBox{</p>
+<p>&nbsp; &nbsp; &nbsp; min-height:64px;</p>
+<p>&nbsp; &nbsp; &nbsp; min-width:260px;</p>
+<p>&nbsp; &nbsp; &nbsp; max-width:780px;</p>
+<p>&nbsp; &nbsp; &nbsp; padding:16px 20px;</p>
+<p>&nbsp; &nbsp; &nbsp; border-radius:12px;</p>
+<p>&nbsp; &nbsp; &nbsp; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,243,250,0.9));</p>
+<p>&nbsp; &nbsp; &nbsp; border:1px solid rgba(255,182,204,0.35);</p>
+<p>&nbsp; &nbsp; &nbsp; display:flex;</p>
+<p>&nbsp; &nbsp; &nbsp; align-items:center;</p>
+<p>&nbsp; &nbsp; &nbsp; justify-content:center;</p>
+<p>&nbsp; &nbsp; &nbsp; font-size:18px;</p>
+<p>&nbsp; &nbsp; &nbsp; text-align:center;</p>
+<p>&nbsp; &nbsp; &nbsp; color:#5b2b45;</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; /* *** celebration ***** */</p>
+<p>&nbsp; &nbsp; .celebrate{</p>
+<p>&nbsp; &nbsp; &nbsp; font-size:48px;</p>
+<p>&nbsp; &nbsp; &nbsp; font-weight:800;</p>
+<p>&nbsp; &nbsp; &nbsp; color:var(--accent);</p>
+<p>&nbsp; &nbsp; &nbsp; text-shadow:0 6px 30px rgba(255,158,193,0.18);</p>
+<p>&nbsp; &nbsp; &nbsp; letter-spacing:3px;</p>
+<p>&nbsp; &nbsp; &nbsp; display:flex;</p>
+<p>&nbsp; &nbsp; &nbsp; gap:12px;</p>
+<p>&nbsp; &nbsp; &nbsp; align-items:center;</p>
+<p>&nbsp; &nbsp; &nbsp; justify-content:center;</p>
+<p>&nbsp; &nbsp; &nbsp; flex-wrap:wrap;</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; /* little ****** for click effect */</p>
+<p>&nbsp; &nbsp; .miniHeart{</p>
+<p>&nbsp; &nbsp; &nbsp; position:absolute;</p>
+<p>&nbsp; &nbsp; &nbsp; width:18px;height:18px;pointer-events:none;animation:***** .9s ease forwards;</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; @keyframes popUp{</p>
+<p>&nbsp; &nbsp; &nbsp; 0%{transform:translateY(6px) scale(.2);opacity:0}</p>
+<p>&nbsp; &nbsp; &nbsp; 30%{opacity:1;transform:translateY(-6px) scale(1.05)}</p>
+<p>&nbsp; &nbsp; &nbsp; 100%{opacity:0;transform:translateY(-60px) scale(.2)}</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; /* ***** decorative ***** */</p>
+<p>&nbsp; &nbsp; .sparkle{position:absolute;opacity:.08;filter:blur(.6px)}</p>
+<p><br></p>
+<p>&nbsp; &nbsp; @media (max-width:560px){</p>
+<p>&nbsp; &nbsp; &nbsp; .card{padding:18px}</p>
+<p>&nbsp; &nbsp; &nbsp; h1.big{font-size:28px}</p>
+<p>&nbsp; &nbsp; &nbsp; .celebrate{font-size:30px}</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &lt;/style&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>&nbsp; &lt;div class=&quot;card&quot; id=&quot;card&quot;&gt;</p>
+<p>&nbsp; &nbsp; &lt;canvas id=&quot;confetti&quot;&gt;&lt;/canvas&gt;</p>
+<p><br></p>
+<p>&nbsp; &nbsp; &lt;div id=&quot;stage&quot;&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;h1 class=&quot;big&quot; id=&quot;headline&quot;&gt;Click here&lt;/h1&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;div class=&quot;sub&quot; id=&quot;sub&quot;&gt;(There&apos;s a surprise...)&lt;/div&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;****** class=&quot;btn&quot; id=&quot;mainBtn&quot;&gt;Click here&lt;/button&gt;</p>
+<p>&nbsp; &nbsp; &lt;/div&gt;</p>
+<p><br></p>
+<p>&nbsp; &nbsp; &lt;*** class=&quot;messages&quot; id=&quot;messagesArea&quot; style=&quot;display:none&quot;&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;div class=&quot;msgBox&quot; id=&quot;msgBox&quot;&gt;&mdash;&lt;/div&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;****** class=&quot;btn&quot; id=&quot;msgBtn&quot;&gt;❤️&lt;/button&gt;</p>
+<p>&nbsp; &nbsp; &lt;/div&gt;</p>
+<p>&nbsp; &lt;/div&gt;</p>
+<p><br></p>
+<p>&nbsp; &lt;!-- Background Music --&gt;</p>
+<p>&nbsp; &lt;audio id=&quot;bgm&quot; src=&quot;pop-star.mp3&quot; ******** loop&gt;&lt;/audio&gt;</p>
+<p><br></p>
+<p>&lt;script&gt;</p>
+<p>&nbsp; // ---------- quick ******* ----------</p>
+<p>&nbsp; const card = document.getElementById(&apos;card&apos;);</p>
+<p>&nbsp; const ******** = document.getElementById(&apos;headline&apos;);</p>
+<p>&nbsp; ***** sub = document.getElementById(&apos;sub&apos;);</p>
+<p>&nbsp; const mainBtn = document.getElementById(&apos;mainBtn&apos;);</p>
+<p>&nbsp; ***** stage = document.getElementById(&apos;stage&apos;);</p>
+<p>&nbsp; const messagesArea = document.getElementById(&apos;messagesArea&apos;);</p>
+<p>&nbsp; const msgBox = document.getElementById(&apos;msgBox&apos;);</p>
+<p>&nbsp; const msgBtn = document.getElementById(&apos;msgBtn&apos;);</p>
+<p>&nbsp; const ************** = document.getElementById(&apos;confetti&apos;);</p>
+<p>&nbsp; const bgm = document.getElementById(&apos;bgm&apos;);</p>
+<p><br></p>
+<p>&nbsp; let **** = 0; // 0 initial, 1 ***** first click, 2 after ****** click, 3 final</p>
+<p><br></p>
+<p>&nbsp; // place ***** at random x inside *** card</p>
+<p>&nbsp; function spawnHeart(x=null){</p>
+<p>&nbsp; &nbsp; const heart = document.createElement(&apos;div&apos;);</p>
+<p>&nbsp; &nbsp; heart.className=&apos;heart&apos;;</p>
+<p>&nbsp; &nbsp; const left = (x!==null)? x : Math.random()*100;</p>
+<p>&nbsp; &nbsp; heart.style.left = left + &apos;%&apos;;</p>
+<p>&nbsp; &nbsp; heart.style.****** = &apos;18px&apos;;</p>
+<p>&nbsp; &nbsp; heart.innerHTML = `</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;*** viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &lt;path d=&quot;M12 21s-7.5-4.9-9.6-8.4C.9 7.9 5.2 3 9.8 5.4 12 6.8 12 9.2 12 9.2s0-2.4 2.2-3.8C18.8 3 23.1 7.9 21.6 12.6 19.5 16.1 12 21 12 21z&quot; fill=&quot;url(#g)&quot;/&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &lt;defs&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;************** id=&quot;g&quot; x1=&quot;0&quot; x2=&quot;1&quot;&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;**** offset=&quot;0&quot; stop-color=&quot;#ff6fa3&quot; /&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;stop offset=&quot;1&quot; stop-color=&quot;#ffb3d1&quot; /&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/linearGradient&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; &lt;/defs&gt;</p>
+<p>&nbsp; &nbsp; &nbsp; &lt;/svg&gt;`;</p>
+<p>&nbsp; &nbsp; card.appendChild(heart);</p>
+<p>&nbsp; &nbsp; setTimeout(()=&gt;heart.remove(),3400);</p>
+<p>&nbsp; }</p>
+<p><br></p>
+<p>&nbsp; // small ***** ***** pop at mouse position</p>
+<p>&nbsp; function popMini(x,y){</p>
+<p>&nbsp; &nbsp; ***** h = document.createElement(&apos;div&apos;);</p>
+<p>&nbsp; &nbsp; h.className=&apos;miniHeart&apos;;</p>
+<p>&nbsp; &nbsp; h.style.**** = (x - card.getBoundingClientRect().left) + &apos;px&apos;;</p>
+<p>&nbsp; &nbsp; h.style.top = (y - card.getBoundingClientRect().top) + &apos;px&apos;;</p>
+<p>&nbsp; &nbsp; h.innerHTML = `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;**** d=&quot;M12 21s-7.5-4.9-9.6-8.4C.9 7.9 5.2 3 9.8 5.4 12 6.8 12 9.2 12 9.2s0-2.4 2.2-3.8C18.8 3 23.1 7.9 21.6 12.6 19.5 16.1 12 21 12 21z&quot; fill=&quot;url(#g2)&quot;/&gt;&lt;/svg&gt;`;</p>
+<p>&nbsp; &nbsp; card.appendChild(h);</p>
+<p>&nbsp; &nbsp; setTimeout(()=&gt;h.remove(),950);</p>
+<p>&nbsp; }</p>
+<p><br></p>
+<p>&nbsp; // ---------- sequence ***** ----------</p>
+<p>&nbsp; mainBtn.addEventListener(&apos;click&apos;, async (e)=&gt;{</p>
+<p>&nbsp; &nbsp; if(step===0){</p>
+<p>&nbsp; &nbsp; &nbsp; step=1;</p>
+<p>&nbsp; &nbsp; &nbsp; // show I **** you and hearts</p>
+<p>&nbsp; &nbsp; &nbsp; headline.textContent = &apos;I love you&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; sub.textContent = &apos;&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; mainBtn.disabled=true;</p>
+<p>&nbsp; &nbsp; &nbsp; mainBtn.style.opacity=.6;</p>
+<p>&nbsp; &nbsp; &nbsp; // spawn a bunch of hearts</p>
+<p>&nbsp; &nbsp; &nbsp; for(let i=0;i&lt;12;i++){</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; setTimeout(()=&gt;spawnHeart(10 + Math.random()*80), i*180);</p>
+<p>&nbsp; &nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; &nbsp; // after a few seconds show next prompt</p>
+<p>&nbsp; &nbsp; &nbsp; setTimeout(()=&gt;{</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; headline.textContent = &apos;Any **** what\&apos;s next?&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; sub.textContent = &apos;&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; mainBtn.textContent = &apos;Click again&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; mainBtn.disabled=false;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; mainBtn.style.opacity=1;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; step=2;</p>
+<p>&nbsp; &nbsp; &nbsp; }, 3500);</p>
+<p>&nbsp; &nbsp; } else if(step===2){</p>
+<p>&nbsp; &nbsp; &nbsp; step=3;</p>
+<p>&nbsp; &nbsp; &nbsp; // final celebration</p>
+<p>&nbsp; &nbsp; &nbsp; headline.*********** = &apos;&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; sub.textContent = &apos;&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; mainBtn.style.display=&apos;none&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; showCelebration();</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; });</p>
+<p><br></p>
+<p>&nbsp; function showCelebration(){</p>
+<p>&nbsp; &nbsp; // *** message</p>
+<p>&nbsp; &nbsp; const big = document.createElement(&apos;div&apos;);</p>
+<p>&nbsp; &nbsp; big.className=&apos;celebrate&apos;;</p>
+<p>&nbsp; &nbsp; big.********* = `***** BIRTHDAY **** &lt;span style=&quot;font-size:.75em;&quot;&gt;💖🎂🎉&lt;/span&gt;`;</p>
+<p>&nbsp; &nbsp; stage.appendChild(big);</p>
+<p><br></p>
+<p>&nbsp; &nbsp; // ********** small confetti + sparkles</p>
+<p>&nbsp; &nbsp; startConfetti();</p>
+<p><br></p>
+<p>&nbsp; &nbsp; // show ******* button area</p>
+<p>&nbsp; &nbsp; setTimeout(()=&gt;{</p>
+<p>&nbsp; &nbsp; &nbsp; messagesArea.style.display=&apos;flex&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; msgBox.textContent = &apos;Tap *** ***** ❤️ ** see little ******** ******** &mdash; *** by one.&apos;;</p>
+<p>&nbsp; &nbsp; &nbsp; // bring a ****** row ** floating hearts</p>
+<p>&nbsp; &nbsp; &nbsp; let j=0; const hb = setInterval(()=&gt;{ spawnHeart(6 + Math.random()*88); j++; if(j&gt;8) clearInterval(hb)},240);</p>
+<p>&nbsp; &nbsp; },600);</p>
+<p>&nbsp; }</p>
+<p><br></p>
+<p>&nbsp; // ---------- messages ***** ----------</p>
+<p>&nbsp; ***** messages = [</p>
+<p>&nbsp; &nbsp; &quot;You&apos;re my favourite thought at every hour.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;**** you ***** day feels like a **** party.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;I love the *** you laugh &mdash; ** ***** with me.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;You *** **** **** my love: you&apos;re ** home.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;If kisses were stars I&apos;d give *** the sky.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;I adore *** today, tomorrow, *** for *** tomorrows.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;***** **** you ** my happiest version ** life.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;Your smile is ** favourite sunrise.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;I **** how you **** ordinary moments magical.&quot;,</p>
+<p>&nbsp; &nbsp; &quot;Forever sounds short when I think ***** you.&quot;,</p>
+<p>&nbsp; ];</p>
+<p>&nbsp; *** msgIndex = 0;</p>
+<p>&nbsp; msgBtn.addEventListener(&apos;click&apos;, (ev)=&gt;{</p>
+<p>&nbsp; &nbsp; // **** next message</p>
+<p>&nbsp; &nbsp; msgBox.style.opacity=0; // fade</p>
+<p>&nbsp; &nbsp; setTimeout(()=&gt;{</p>
+<p>&nbsp; &nbsp; &nbsp; msgBox.textContent = messages[msgIndex];</p>
+<p>&nbsp; &nbsp; &nbsp; msgBox.style.opacity=1;</p>
+<p>&nbsp; &nbsp; &nbsp; msgIndex = (******** + 1) % messages.length;</p>
+<p>&nbsp; &nbsp; },160);</p>
+<p>&nbsp; &nbsp; // pop heart ****** near button</p>
+<p>&nbsp; &nbsp; const r = msgBtn.getBoundingClientRect();</p>
+<p>&nbsp; &nbsp; ***** x = r.**** + r.width/2;</p>
+<p>&nbsp; &nbsp; const y = r.top + 6;</p>
+<p>&nbsp; &nbsp; popMini(x,y);</p>
+<p>&nbsp; });</p>
+<p><br></p>
+<p>&nbsp; // ---------- confetti implementation (simple) ----------</p>
+<p>&nbsp; function startConfetti(){</p>
+<p>&nbsp; &nbsp; ***** W = confettiCanvas.width = confettiCanvas.offsetWidth;</p>
+<p>&nbsp; &nbsp; const H = confettiCanvas.height = confettiCanvas.offsetHeight;</p>
+<p>&nbsp; &nbsp; const ctx = confettiCanvas.getContext(&apos;2d&apos;);</p>
+<p>&nbsp; &nbsp; const particles = [];</p>
+<p>&nbsp; &nbsp; const colors = [&apos;#ff6fa3&apos;,&apos;#ffd3ea&apos;,&apos;#fff48f&apos;,&apos;#ffb3d1&apos;,&apos;#ffd7ea&apos;];</p>
+<p><br></p>
+<p>&nbsp; &nbsp; for(let i=0;i&lt;160;i++){</p>
+<p>&nbsp; &nbsp; &nbsp; particles.push({</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; x: Math.random()*W,</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; y: Math.random()*H - H,</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; r: 4+Math.random()*8,</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; d: Math.random()*40+10,</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; tilt: Math.random()*10-5,</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; color: colors[Math.floor(Math.random()*colors.length)],</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; speedY: 1+Math.random()*3,</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; speedX: (Math.random()-0.5)*2</p>
+<p>&nbsp; &nbsp; &nbsp; });</p>
+<p>&nbsp; &nbsp; }</p>
+<p><br></p>
+<p>&nbsp; &nbsp; *** t=0;</p>
+<p>&nbsp; &nbsp; function draw(){</p>
+<p>&nbsp; &nbsp; &nbsp; ctx.clearRect(0,0,W,H);</p>
+<p>&nbsp; &nbsp; &nbsp; for(let p of particles){</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; ctx.beginPath();</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; ctx.fillStyle = p.color;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; ctx.fillRect(p.x, p.y, p.r, p.r*0.6);</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; p.x += p.speedX + Math.sin(t/20 + p.d) * 0.6;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; p.y += p.speedY;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; p.tilt += 0.02;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; if(p.y &gt; H + 20){ p.y = -10; p.x = Math.random()*W; }</p>
+<p>&nbsp; &nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; &nbsp; t++;</p>
+<p>&nbsp; &nbsp; &nbsp; requestAnimationFrame(draw);</p>
+<p>&nbsp; &nbsp; }</p>
+<p>&nbsp; &nbsp; draw();</p>
+<p><br></p>
+<p>&nbsp; &nbsp; // **** confetti after a while</p>
+<p>&nbsp; &nbsp; setTimeout(()=&gt;{</p>
+<p>&nbsp; &nbsp; &nbsp; // fade canvas</p>
+<p>&nbsp; &nbsp; &nbsp; const fade = setInterval(()=&gt;{ ctx.globalAlpha -= 0.02; if(ctx.globalAlpha&lt;=0){ clearInterval(fade); confettiCanvas.remove(); } },80);</p>
+<p>&nbsp; &nbsp; },8000);</p>
+<p>&nbsp; }</p>
+<p><br></p>
+<p>&nbsp; // small UX: *** clicking ******** on headline also spawn a heart</p>
+<p>&nbsp; document.addEventListener(&apos;click&apos;,(e)=&gt;{</p>
+<p>&nbsp; &nbsp; if(e.target===******* || e.target===msgBtn) return; // handled elsewhere</p>
+<p>&nbsp; &nbsp; if(step==</p>
+<p>=1 || step===2 || step===3){ spawnHeart((e.clientX-card.getBoundingClientRect().left)/card.clientWidth*100); }</p>
+<p>&nbsp; });</p>
+<p><br></p>
+<p>&nbsp; // initial tiny ******** ****** to invite click</p>
+<p>&nbsp; (function initialWiggle(){</p>
+<p>&nbsp; &nbsp; let i=0; const t = setInterval(()=&gt;{ spawnHeart(30 + Math.random()*40); i++; if(i&gt;6) clearInterval(t)},420);</p>
+<p>&nbsp; })();</p>
+<p>&lt;/script&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+<div style="color: red">Word to HTML trial - please <a href="https://wordtohtml.net/site/payment">Go PRO</a> to get whole HTML.</div>
